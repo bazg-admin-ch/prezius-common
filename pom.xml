@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>ch.admin.bazg.prezius</groupId>
+    <artifactId>prezius-common</artifactId>
+    <version>4.12.2-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <description>The prezius-common library for relevant prezius services.</description>
+
+    <modules>
+        <module>prezius-common-core</module>
+        <module>prezius-common-order-client</module>
+    </modules>
+
+    <parent>
+        <groupId>ch.admin.bit.jeap</groupId>
+        <artifactId>jeap-spring-boot-parent</artifactId>
+        <version>41.38.0</version>
+        <relativePath/>
+    </parent>
+
+    <url>https://github.com/bazg-admin-ch/prezius-common</url>
+    <organization>
+        <name>Bundesamt für Zoll und Grenzsicherheit BAZG</name>
+        <url>https://www.bazg.admin.ch</url>
+    </organization>
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+        </license>
+    </licenses>
+    <scm>
+        <connection>scm:git:https://github.com/bazg-admin-ch/prezius-common.git</connection>
+        <url>https://github.com/bazg-admin-ch/prezius-common</url>
+    </scm>
+
+    <properties>
+        <java.version>25</java.version>
+        <maven.compiler.release>25</maven.compiler.release>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>ch.admin.bazg.prezius</groupId>
+                <artifactId>prezius-common-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <plugins>
+            <!-- Enforce the license policy managed by the jEAP parent. -->
+            <plugin>
+                <groupId>org.honton.chas</groupId>
+                <artifactId>license-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>default-cli</id>
+                        <configuration>
+                            <acceptableLicenses combine.children="append">
+                                <!-- Awaitility 3.1.6 uses this Apache-2.0 spelling and a relative URL.
+                                     Source: https://github.com/awaitility/awaitility/blob/awaitility-3.1.6/awaitility/pom.xml -->
+                                <license>
+                                    <name>Apache 2\.0</name>
+                                </license>
+                            </acceptableLicenses>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- Check missing metadata, bundle module notices and aggregate once at the root. -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>license-maven-plugin</artifactId>
+                <configuration>
+                    <!-- Own reactor modules are not third-party dependencies; their dependencies remain included. -->
+                    <excludedArtifacts>prezius-common-(core|order-client)</excludedArtifacts>
+                    <force>true</force>
+                    <generateBundle>true</generateBundle>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>default-cli</id>
+                        <inherited>false</inherited>
+                        <phase>generate-resources</phase>
+                        <configuration>
+                            <generateBundle>false</generateBundle>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

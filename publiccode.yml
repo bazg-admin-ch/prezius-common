@@ -1,0 +1,40 @@
+publiccodeYmlVersion: 0.4.0
+name: prezius-common
+url: https://github.com/bazg-admin-ch/prezius-common
+softwareVersion: "4.12.2"
+platforms:
+  - linux
+  - windows
+  - mac
+categories:
+  - application-development
+developmentStatus: stable
+softwareType: library
+description:
+  en:
+    shortDescription: Shared Java domain types, authorization helpers and service clients for the Prezius system.
+    longDescription: >-
+      Prezius Common provides Java libraries shared by the services of the Swiss Federal
+      Office for Customs and Border Security's precious-metal control system. The core
+      module contains domain types, data-transfer objects, authorization and audit helpers,
+      date-time utilities and messaging support. A separate order-client module supplies
+      client access to order-service information. Consumers use the modules as Maven
+      dependencies; the repository does not provide a standalone user interface or server.
+    features:
+      - Share domain types and data-transfer objects across Prezius services
+      - Provide common authorization, auditing and messaging helpers
+      - Supply an order-service client for Java consumers
+legal:
+  license: Apache-2.0
+  mainCopyrightOwner: Bundesamt für Zoll und Grenzsicherheit BAZG
+  repoOwner: Bundesamt für Zoll und Grenzsicherheit BAZG
+maintenance:
+  type: internal
+  contacts:
+    - name: ALVA
+      email: alva@bazg.admin.ch
+localisation:
+  localisationReady: false
+  availableLanguages:
+    - en
+releaseDate: "2026-11-26"

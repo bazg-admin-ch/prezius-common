@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>ch.admin.bazg.prezius</groupId>
+        <artifactId>prezius-common</artifactId>
+        <version>4.12.2-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>prezius-common-core</artifactId>
+
+    <properties>
+        <java.version>25</java.version>
+        <maven.compiler.source>25</maven.compiler.source>
+        <maven.compiler.target>25</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <sonar.coverage.exclusions>
+            **/*Dto.java,**/*Config.java,**/*Dto.java,**/*Exception.java,**/*Configuration.java,**/domain/**
+        </sonar.coverage.exclusions>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>ch.admin.bit.jeap</groupId>
+            <artifactId>jeap-spring-boot-monitoring-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bit.jeap</groupId>
+            <artifactId>jeap-messaging-infrastructure-kafka</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bit.jeap</groupId>
+            <artifactId>jeap-spring-boot-security-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-configuration-processor</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <!-- testing -->
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <version>3.27.7</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bit.jeap</groupId>
+            <artifactId>jeap-spring-boot-security-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.awaitility</groupId>
+            <artifactId>awaitility</artifactId>
+            <version>3.1.6</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.pitest</groupId>
+                <artifactId>pitest-maven</artifactId>
+                <version>1.30.2</version>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.pitest</groupId>
+                        <artifactId>pitest-junit5-plugin</artifactId>
+                        <version>1.2.3</version>
+                    </dependency>
+                </dependencies>
+                <configuration>
+                    <!-- set the timeout for the framework to terminate stale tests -->
+                    <timeoutConstant>1000</timeoutConstant>
+                    <verbose>true</verbose>
+                    <!-- set the package where your targeted clases are located -->
+                    <targetClasses>
+                        <param>ch.admin.bazg.prezius.common.*</param>
+                    </targetClasses>
+                    <!-- Exclude all Pact tests -->
+                    <excludedClasses>
+                        <param>ch.admin.bazg.prezius.common.kafka.sender.*</param>
+                        <param>ch.admin.bazg.prezius.common.domain.order.ControlOffice</param>
+                        <param>ch.admin.bazg.prezius.common.monitoring.MonitoringConfig</param>
+                        <param>ch.admin.bazg.prezius.common.exceptions.PreziusBusinessLogicException</param>
+                        <param>ch.admin.bazg.prezius.common.exceptions.PreziusNotFoundException</param>
+                        <param>ch.admin.bazg.prezius.common.exceptions.PreziusValidationException</param>
+                        <param>ch.admin.bazg.prezius.common.autoconfigure.*</param>
+                    </excludedClasses>
+                    <!-- set the package where your tests are located -->
+                    <targetTests>
+                        <param>ch.admin.bazg.prezius.common.*</param>
+                    </targetTests>
+                    <!-- Exclude all Pact tests -->
+                    <excludedTestClasses>
+                    </excludedTestClasses>
+                    <features>
+                        <!-- enable running multiple threads -->
+                        <feature>+auto_threads</feature>
+                        <!-- Set the limit of mutations in a single class.
+                             Be careful with increasing this number. This will extend the executiontime a lot.
+                            -->
+                        <feature>+CLASSLIMIT(limit[8])</feature>
+                    </features>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <!-- generates a readable html report of the mutation results -->
+    <reporting>
+        <plugins>
+            <plugin>
+                <groupId>org.pitest</groupId>
+                <artifactId>pitest-maven</artifactId>
+                <version>1.30.2</version>
+                <reportSets>
+                    <reportSet>
+                        <reports>
+                            <report>report</report>
+                        </reports>
+                    </reportSet>
+                </reportSets>
+            </plugin>
+        </plugins>
+    </reporting>
+
+</project>

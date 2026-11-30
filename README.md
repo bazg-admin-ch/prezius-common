@@ -13,6 +13,10 @@ Use Java 25 and Maven. Run `mvn verify` to build and test the modules, or `mvn i
 
 Consumers add the required module as a Maven dependency using group ID `ch.admin.bazg.prezius` and a compatible released version. These libraries are not a standalone application and do not supply a user interface or deployment environment.
 
+## Contributions
+
+This repository is published for transparency. We do not accept contributions from the public. See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution policy.
+
 ## License
 
 Licensed under the [Apache License 2.0](LICENSE).

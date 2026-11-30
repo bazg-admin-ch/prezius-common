@@ -5,7 +5,7 @@
 
     <groupId>ch.admin.bazg.prezius</groupId>
     <artifactId>prezius-common</artifactId>
-    <version>4.12.2-SNAPSHOT</version>
+    <version>4.12.3-SNAPSHOT</version>
     <packaging>pom</packaging>
     <description>The prezius-common library for relevant prezius services.</description>
 

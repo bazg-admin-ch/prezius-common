@@ -1,7 +1,7 @@
 publiccodeYmlVersion: 0.4.0
 name: prezius-common
 url: https://github.com/bazg-admin-ch/prezius-common
-softwareVersion: "4.12.2"
+softwareVersion: "4.12.3"
 platforms:
   - linux
   - windows
@@ -37,4 +37,4 @@ localisation:
   localisationReady: false
   availableLanguages:
     - en
-releaseDate: "2026-11-26"
+releaseDate: "2026-11-30"

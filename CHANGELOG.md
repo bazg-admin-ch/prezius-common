@@ -1,6 +1,11 @@
 # Changelog
 
 All notable changes to this project will be documented in this file.
+
+## 4.12.3
+
+- ALVA-225: Clarify the public contribution policy in the public README.
+
 ## 4.12.2
 
 - Prepare the open-source publication (EMBAG): enable the jEAP open-source checks and add the publication metadata and files.
